@@ -1,0 +1,18 @@
+services:
+  finally:
+    build: .
+    image: finally:latest
+    container_name: finally-app
+    ports:
+      - "8000:8000"
+    volumes:
+      - finally-data:/app/db
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      - LITELLM_LOCAL_MODEL_COST_MAP=True
+    restart: unless-stopped
+
+volumes:
+  finally-data:
